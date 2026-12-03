@@ -1,0 +1,130 @@
+{
+  "_leia": "Dados de produção do SIG simulado da Manuaço: secções, encomendas em curso e horas por tonelada de aço para cada tipo de trabalho. O stock e o catálogo de materiais estão em stock.json; os preços de mão de obra e subempreitadas em precos.json. As semanas das encomendas contam a partir da semana atual (0 = esta semana).",
+  "semanasPlaneamento": 16,
+  "seccoes": [
+    {
+      "id": "corte",
+      "nome": "Corte e furação",
+      "operarios": 3,
+      "horasSemana": 40,
+      "eficiencia": 0.85
+    },
+    {
+      "id": "soldadura",
+      "nome": "Montagem e soldadura em fábrica",
+      "operarios": 6,
+      "horasSemana": 40,
+      "eficiencia": 0.8
+    },
+    {
+      "id": "pintura",
+      "nome": "Decapagem e pintura",
+      "operarios": 2,
+      "horasSemana": 40,
+      "eficiencia": 0.85
+    },
+    {
+      "id": "montagem",
+      "nome": "Montagem em obra",
+      "operarios": 4,
+      "horasSemana": 40,
+      "eficiencia": 0.75
+    }
+  ],
+  "encomendasEmCurso": [
+    {
+      "ref": "OBR-2026-112",
+      "cliente": "Têxteis do Ave, SA",
+      "descricao": "Pavilhão industrial 1 800 m2",
+      "semanaInicio": -2,
+      "semanas": 6,
+      "horas": {
+        "corte": 260,
+        "soldadura": 820,
+        "pintura": 240,
+        "montagem": 520
+      }
+    },
+    {
+      "ref": "OBR-2026-118",
+      "cliente": "Câmara Municipal de Guimarães",
+      "descricao": "Cobertura de mercado municipal",
+      "semanaInicio": 0,
+      "semanas": 5,
+      "horas": {
+        "corte": 150,
+        "soldadura": 380,
+        "pintura": 180,
+        "montagem": 300
+      }
+    },
+    {
+      "ref": "OBR-2026-121",
+      "cliente": "LogiNorte, Lda",
+      "descricao": "Mezanino e escadas de armazém",
+      "semanaInicio": 1,
+      "semanas": 4,
+      "horas": {
+        "corte": 90,
+        "soldadura": 260,
+        "pintura": 80,
+        "montagem": 160
+      }
+    },
+    {
+      "ref": "OBR-2026-124",
+      "cliente": "AgroVale, Lda",
+      "descricao": "Silos e plataformas",
+      "semanaInicio": 3,
+      "semanas": 6,
+      "horas": {
+        "corte": 140,
+        "soldadura": 520,
+        "pintura": 160,
+        "montagem": 280
+      }
+    }
+  ],
+  "racios": {
+    "estrutura-metalica": {
+      "horasPorTonelada": {
+        "corte": 4,
+        "soldadura": 14,
+        "pintura": 4,
+        "montagem": 9
+      }
+    },
+    "cobertura-fachada": {
+      "horasPorTonelada": {
+        "corte": 3,
+        "soldadura": 6,
+        "pintura": 3,
+        "montagem": 18
+      }
+    },
+    "serralharia": {
+      "horasPorTonelada": {
+        "corte": 8,
+        "soldadura": 30,
+        "pintura": 8,
+        "montagem": 15
+      }
+    },
+    "caldeiraria": {
+      "horasPorTonelada": {
+        "corte": 10,
+        "soldadura": 40,
+        "pintura": 6,
+        "montagem": 10
+      }
+    },
+    "outro": {
+      "horasPorTonelada": {
+        "corte": 5,
+        "soldadura": 16,
+        "pintura": 5,
+        "montagem": 10
+      }
+    }
+  }
+}

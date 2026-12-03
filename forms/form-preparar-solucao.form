@@ -1,0 +1,254 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.6.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 16,
+  "id": "form-preparar-solucao",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "text": "### Preparar a solução técnica e o mapa de quantidades{{#if pedidoId}} · {{pedidoId}}{{/if}}\n\n#### Pedido\n**Cliente:** {{clienteNome}} ({{clienteEmail}})  \n**Obra:** {{designacaoObra}} | {{localObra}}  \n**Tipo de trabalho:** {{tipoTrabalho}} | **Prazo pretendido:** {{prazoPretendido}}  \n**Descrição:** {{descricaoPedido}}",
+      "id": "Text_23",
+      "layout": {
+        "row": "Row_top_0",
+        "columns": null
+      }
+    },
+    {
+      "type": "html",
+      "id": "Html_DevSol",
+      "content": "<style>\n.cx{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;border:1px solid #d9d9d9;border-left:6px solid #888;border-radius:6px;padding:12px 18px 10px;margin:6px 0 4px;background:#fafafa;max-width:900px}\n.cx-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;background:#888;margin-bottom:6px}\n.cx h4.cx-tit{margin:2px 0 8px;font-size:16px;color:#1f1f1f;font-weight:700}\n.cx p.cx-txt{margin:0 0 6px;font-size:14px;line-height:1.55;white-space:pre-line;color:#262626}\n.cx-row{display:flex;gap:12px;border-top:1px solid rgba(0,0,0,.08);padding:7px 0}\n.cx-row:first-of-type{border-top:none}\n.cx-row span.cx-k{flex:0 0 190px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#6b6b6b;padding-top:2px}\n.cx-row div.cx-v{flex:1;font-size:14px;line-height:1.5;white-space:pre-line;color:#262626}\n.cx b.ok{color:#1e7e34}\n.cx b.ko{color:#c0392b}\n.cx-ia{border-left-color:#6f42c1;background:#f6f2fd;border-color:#e0d5f5}\n.cx-ia .cx-tag{background:#6f42c1}\n.cx-dec{border-left-color:#1f6feb;background:#f0f6ff;border-color:#d3e3fb}\n.cx-dec .cx-tag{background:#1f6feb}\n.cx-dev{border-left-color:#E41B13;background:#fff3f2;border-color:#f6cfcc}\n.cx-dev .cx-tag{background:#E41B13}\n.cx-cli{border-left-color:#e67e00;background:#fff8ec;border-color:#f5dfba}\n.cx-cli .cx-tag{background:#e67e00}\n</style><div class=\"cx cx-dev\"><span class=\"cx-tag\">Devolvida · Validação</span><h4 class=\"cx-tit\">A solução foi devolvida pela validação</h4><div class=\"cx-row\"><span class=\"cx-k\">Ficha validada</span><div class=\"cx-v\">v{{versaoFicha}}</div></div><div class=\"cx-row\"><span class=\"cx-k\">Observações</span><div class=\"cx-v\">{{observacoesValidacao}}</div></div></div>",
+      "label": "",
+      "conditional": {
+        "hide": "=solucaoValida != false"
+      }
+    },
+    {
+      "type": "html",
+      "id": "Html_Historico",
+      "content": "<style>\n.cx{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;border:1px solid #d9d9d9;border-left:6px solid #888;border-radius:6px;padding:12px 18px 10px;margin:6px 0 4px;background:#fafafa;max-width:900px}\n.cx-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;background:#888;margin-bottom:6px}\n.cx h4.cx-tit{margin:2px 0 8px;font-size:16px;color:#1f1f1f;font-weight:700}\n.cx p.cx-txt{margin:0 0 6px;font-size:14px;line-height:1.55;white-space:pre-line;color:#262626}\n.cx-row{display:flex;gap:12px;border-top:1px solid rgba(0,0,0,.08);padding:7px 0}\n.cx-row:first-of-type{border-top:none}\n.cx-row span.cx-k{flex:0 0 190px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#6b6b6b;padding-top:2px}\n.cx-row div.cx-v{flex:1;font-size:14px;line-height:1.5;white-space:pre-line;color:#262626}\n.cx b.ok{color:#1e7e34}\n.cx b.ko{color:#c0392b}\n.cx-ia{border-left-color:#6f42c1;background:#f6f2fd;border-color:#e0d5f5}\n.cx-ia .cx-tag{background:#6f42c1}\n.cx-dec{border-left-color:#1f6feb;background:#f0f6ff;border-color:#d3e3fb}\n.cx-dec .cx-tag{background:#1f6feb}\n.cx-dev{border-left-color:#E41B13;background:#fff3f2;border-color:#f6cfcc}\n.cx-dev .cx-tag{background:#E41B13}\n.cx-cli{border-left-color:#e67e00;background:#fff8ec;border-color:#f5dfba}\n.cx-cli .cx-tag{background:#e67e00}\n\n.cx-tl{position:relative}\n.cx-ev{display:flex;gap:12px;border-top:1px solid rgba(0,0,0,.08);padding:7px 0}\n.cx-ev:first-child{border-top:none}\n.cx-ev span.cx-q{flex:0 0 86px;font-size:12px;color:#6b6b6b;padding-top:2px;font-variant-numeric:tabular-nums}\n.cx-ev div.cx-e{flex:1;font-size:14px;line-height:1.5;color:#262626}\n.cx-ev div.cx-e small{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#6b6b6b}\n.cx-ev div.cx-e b.r-ok{color:#1e7e34}\n.cx-ev div.cx-e b.r-ko{color:#c0392b}\n.cx-ev div.cx-e b.r-av{color:#b35c00}\n.cx-ev div.cx-e span.n{display:block;white-space:pre-line;color:#444;font-size:13.5px}\n</style><div class=\"cx cx-dec\"><span class=\"cx-tag\">Histórico do pedido</span><h4 class=\"cx-tit\">O que já foi feito e decidido neste pedido, por ordem</h4>{{#if historico != null}}<div class=\"cx-tl\">{{#loop historico}}<div class=\"cx-ev\"><span class=\"cx-q\">{{quando}}</span><div class=\"cx-e\"><small>{{etapa}}</small><b class=\"r-{{nivel}}\">{{resultado}}</b>{{#if quem}} · por {{quem}}{{/if}}{{#if nota}}<span class=\"n\">{{nota}}</span>{{/if}}</div></div>{{/loop}}</div>{{/if}}{{#if historico = null}}{{#if iaObservacoes != null}}<div class=\"cx-row\"><span class=\"cx-k\">Pedido lido pela IA</span><div class=\"cx-v\">{{extracaoPor}}<br>{{iaObservacoes}}</div></div>{{/if}}{{#if parecerComercial != null}}<div class=\"cx-row\"><span class=\"cx-k\">Parecer do comercial</span><div class=\"cx-v\">{{#if parecerComercial = \"favoravel\"}}<b class=\"ok\">Favorável</b>{{/if}}{{#if parecerComercial = \"desfavoravel\"}}<b class=\"ko\">Desfavorável</b>{{/if}} · estimativa {{estimativaPreliminar}} €{{#if justificacaoParecer}}<br>{{justificacaoParecer}}{{/if}}</div></div>{{/if}}{{#if avancar != null}}<div class=\"cx-row\"><span class=\"cx-k\">Decisão de avançar</span><div class=\"cx-v\">{{#if avancar = true}}<b class=\"ok\">Avançar com o orçamento</b>{{/if}}{{#if avancar = false}}<b class=\"ko\">Não avançar</b>{{/if}}{{#if decididoPor}} · por {{decididoPor}}{{/if}}{{#if motivoDecisao}}<br>{{motivoDecisao}}{{/if}}</div></div>{{/if}}{{#if solucaoValida != null}}<div class=\"cx-row\"><span class=\"cx-k\">Validação da solução</span><div class=\"cx-v\">{{#if solucaoValida = true}}<b class=\"ok\">Solução válida</b>{{/if}}{{#if solucaoValida = false}}<b class=\"ko\">Devolvida à engenharia</b>{{/if}} · ficha v{{versaoFicha}}{{#if observacoesValidacao}}<br>{{observacoesValidacao}}{{/if}}</div></div>{{/if}}{{#if dataInicioPrevista != null}}<div class=\"cx-row\"><span class=\"cx-k\">Produção</span><div class=\"cx-v\">fabrico {{horasFabrico}} h · montagem {{horasMontagem}} h · início {{dataInicioPrevista}}{{#if observacoesProducao}}<br>{{observacoesProducao}}{{/if}}</div></div>{{/if}}{{#if cotacoes != null}}<div class=\"cx-row\"><span class=\"cx-k\">Compras e cotações</span><div class=\"cx-v\">materiais + subempreitadas {{cotacoes.custoGlobal}} ({{cotacoes.recebidas}} propostas){{#if fornecedoresNovos}}<br>Cotações em falta obtidas por Compras: {{valorCotacoesEmFalta}} €{{/if}}</div></div>{{/if}}{{#if numeroProposta != null}}<div class=\"cx-row\"><span class=\"cx-k\">Proposta</span><div class=\"cx-v\">{{numeroProposta}} · margem {{margem}} % · {{#if condicoesPagamento = \"30-70\"}}30% na adjudicação, 70% na conclusão{{/if}}{{#if condicoesPagamento = \"50-50\"}}50% na adjudicação, 50% na conclusão{{/if}}{{#if condicoesPagamento = \"30-dias\"}}100% a 30 dias da fatura{{/if}} · {{#if proposta != null}}{{proposta.total}}{{/if}}{{#if proposta = null}}{{valorTotal}} €{{/if}}{{#if observacoesProposta}}<br>{{observacoesProposta}}{{/if}}</div></div>{{/if}}{{#if aprovado != null}}<div class=\"cx-row\"><span class=\"cx-k\">Administração</span><div class=\"cx-v\">{{#if aprovado = true}}<b class=\"ok\">Aprovado</b>{{/if}}{{#if aprovado = false}}<b class=\"ko\">Devolvido</b>{{/if}}{{#if aprovadoPor}} · por {{aprovadoPor}}{{/if}}{{#if motivoDecisaoAprovacao}}<br>{{motivoDecisaoAprovacao}}{{/if}}</div></div>{{/if}}{{#if decisaoEnvio != null}}<div class=\"cx-row\"><span class=\"cx-k\">Revisão da proposta</span><div class=\"cx-v\">{{#if decisaoEnvio = \"enviar\"}}<b class=\"ok\">Enviar ao cliente</b>{{/if}}{{#if decisaoEnvio = \"corrigir\"}}<b class=\"ko\">Devolvida para corrigir</b>{{/if}}{{#if revistoPor}} · por {{revistoPor}}{{/if}}{{#if observacoesRevisao}}<br>{{observacoesRevisao}}{{/if}}</div></div>{{/if}}{{/if}}</div>",
+      "label": ""
+    },
+    {
+      "type": "text",
+      "id": "Text_anexos",
+      "text": "#### Anexos do cliente\nCarregue no nome para abrir o anexo (só funciona no PC onde o worker está a correr).\n\n{{anexosTexto}}",
+      "conditional": {
+        "hide": "=anexosTexto = null"
+      }
+    },
+    {
+      "type": "text",
+      "id": "Text_mat",
+      "text": "#### Lista de materiais proposta (solução tipo + stock)\n{{listaMateriaisResumo}}",
+      "conditional": {
+        "hide": "=listaMateriaisResumo = null"
+      },
+      "layout": {
+        "row": "Row_top_2",
+        "columns": null
+      }
+    },
+    {
+      "type": "textarea",
+      "key": "descricaoSolucao",
+      "label": "Descrição da solução técnica",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "Field_25",
+      "description": "Pré-preenchida com a solução tipo para este tipo de obra e as medidas do pedido. Revejam e ajustem.",
+      "layout": {
+        "row": "Row_top_3",
+        "columns": null
+      }
+    },
+    {
+      "type": "dynamiclist",
+      "id": "Lista_mat",
+      "label": "Mapa de quantidades (pode alterar quantidades, acrescentar ou remover materiais)",
+      "path": "listaMateriais",
+      "isRepeating": true,
+      "allowAddRemove": true,
+      "defaultRepetitions": 1,
+      "nonCollapsedItems": 40,
+      "showOutline": true,
+      "components": [
+        {
+          "type": "select",
+          "key": "ref",
+          "label": "Material (catálogo / stock)",
+          "valuesKey": "catalogoMateriais",
+          "searchable": true,
+          "validate": {
+            "required": true
+          },
+          "id": "Mat_ref",
+          "layout": {
+            "row": "Row_mat",
+            "columns": 9
+          }
+        },
+        {
+          "type": "number",
+          "key": "quantidade",
+          "label": "Qtd.",
+          "decimalDigits": 1,
+          "validate": {
+            "required": true,
+            "min": 0
+          },
+          "id": "Mat_qtd",
+          "layout": {
+            "row": "Row_mat",
+            "columns": 3
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "nota",
+          "label": "Nota",
+          "id": "Mat_nota",
+          "layout": {
+            "row": "Row_mat",
+            "columns": 4
+          }
+        }
+      ],
+      "layout": {
+        "row": "Row_top_4",
+        "columns": null
+      }
+    },
+    {
+      "type": "dynamiclist",
+      "id": "Lista_outros",
+      "label": "Outros materiais ou serviços (fora do catálogo)",
+      "path": "outrosMateriais",
+      "isRepeating": true,
+      "allowAddRemove": true,
+      "defaultRepetitions": 0,
+      "nonCollapsedItems": 20,
+      "showOutline": true,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "designacao",
+          "label": "Designação",
+          "validate": {
+            "required": true
+          },
+          "id": "Out_des",
+          "layout": {
+            "row": "Row_out",
+            "columns": 6
+          }
+        },
+        {
+          "type": "number",
+          "key": "quantidade",
+          "label": "Qtd.",
+          "decimalDigits": 2,
+          "validate": {
+            "required": true,
+            "min": 0
+          },
+          "id": "Out_qtd",
+          "layout": {
+            "row": "Row_out",
+            "columns": 2
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "unidade",
+          "label": "Unidade",
+          "defaultValue": "un",
+          "id": "Out_un",
+          "layout": {
+            "row": "Row_out",
+            "columns": 2
+          }
+        },
+        {
+          "type": "number",
+          "key": "precoUnitario",
+          "label": "Preço unit.",
+          "decimalDigits": 2,
+          "appearance": {
+            "suffixAdorner": "€"
+          },
+          "id": "Out_preco",
+          "layout": {
+            "row": "Row_out",
+            "columns": 3
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "nota",
+          "label": "Nota",
+          "id": "Out_nota",
+          "layout": {
+            "row": "Row_out",
+            "columns": 3
+          }
+        }
+      ],
+      "layout": {
+        "row": "Row_top_5",
+        "columns": null
+      }
+    },
+    {
+      "type": "text",
+      "id": "Text_mat2",
+      "text": "_A unidade de cada material do catálogo está no nome (m, m², kg, un, L). Para algo que não exista no catálogo (ex.: grelhas, portões, vidro, uma peça especial), usem «Outros materiais ou serviços» e indiquem um preço estimado. O mapa enviado aos fornecedores e o custo de materiais são recalculados a partir das duas listas._",
+      "layout": {
+        "row": "Row_top_6",
+        "columns": null
+      }
+    },
+    {
+      "type": "number",
+      "key": "pesoEstimadoKg",
+      "label": "Peso estimado de aço",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "decimalDigits": 0,
+      "id": "Field_27",
+      "appearance": {
+        "suffixAdorner": "kg"
+      },
+      "layout": {
+        "row": "Row_fim",
+        "columns": 8
+      }
+    },
+    {
+      "type": "number",
+      "key": "prazoExecucaoDias",
+      "label": "Prazo de execução",
+      "validate": {
+        "required": true,
+        "min": 1
+      },
+      "decimalDigits": 0,
+      "id": "Field_28",
+      "appearance": {
+        "suffixAdorner": "dias"
+      },
+      "layout": {
+        "row": "Row_fim",
+        "columns": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.6.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 16,
+  "id": "form-registar-pedido",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "text": "### Rever o pedido preenchido pela IA{{#if pedidoId}} · {{pedidoId}}{{/if}}\n\nA IA leu o email, os anexos e as respostas do cliente e preencheu os campos abaixo ({{extracaoPor}}). Confirme ou corrija os dados. Se ainda faltar informação, marque «Pedir mais informação ao cliente» no fim.",
+      "id": "Text_1"
+    },
+    {
+      "type": "html",
+      "id": "Html_IA",
+      "content": "<style>\n.cx{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;border:1px solid #d9d9d9;border-left:6px solid #888;border-radius:6px;padding:12px 18px 10px;margin:6px 0 4px;background:#fafafa;max-width:900px}\n.cx-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;background:#888;margin-bottom:6px}\n.cx h4.cx-tit{margin:2px 0 8px;font-size:16px;color:#1f1f1f;font-weight:700}\n.cx p.cx-txt{margin:0 0 6px;font-size:14px;line-height:1.55;white-space:pre-line;color:#262626}\n.cx-row{display:flex;gap:12px;border-top:1px solid rgba(0,0,0,.08);padding:7px 0}\n.cx-row:first-of-type{border-top:none}\n.cx-row span.cx-k{flex:0 0 190px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#6b6b6b;padding-top:2px}\n.cx-row div.cx-v{flex:1;font-size:14px;line-height:1.5;white-space:pre-line;color:#262626}\n.cx b.ok{color:#1e7e34}\n.cx b.ko{color:#c0392b}\n.cx-ia{border-left-color:#6f42c1;background:#f6f2fd;border-color:#e0d5f5}\n.cx-ia .cx-tag{background:#6f42c1}\n.cx-dec{border-left-color:#1f6feb;background:#f0f6ff;border-color:#d3e3fb}\n.cx-dec .cx-tag{background:#1f6feb}\n.cx-dev{border-left-color:#E41B13;background:#fff3f2;border-color:#f6cfcc}\n.cx-dev .cx-tag{background:#E41B13}\n.cx-cli{border-left-color:#e67e00;background:#fff8ec;border-color:#f5dfba}\n.cx-cli .cx-tag{background:#e67e00}\n</style><div class=\"cx cx-ia\"><span class=\"cx-tag\">Leitura automática · IA</span><h4 class=\"cx-tit\">Notas da IA</h4><p class=\"cx-txt\">{{iaObservacoes}}</p><p class=\"cx-txt\" style=\"font-size:12px;color:#6b6b6b\">Extração: {{extracaoPor}}. Confirme os campos abaixo antes de concluir.</p></div>",
+      "label": "",
+      "conditional": {
+        "hide": "=iaObservacoes = null or iaObservacoes = \"\""
+      }
+    },
+    {
+      "type": "text",
+      "text": "#### Email recebido\n**De:** {{emailDe}}  \n**Assunto:** {{emailAssunto}}  \n**Data:** {{emailData}}\n\n{{emailTexto}}",
+      "id": "Text_2"
+    },
+    {
+      "type": "html",
+      "id": "Html_Resp",
+      "content": "<style>\n.cx{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;border:1px solid #d9d9d9;border-left:6px solid #888;border-radius:6px;padding:12px 18px 10px;margin:6px 0 4px;background:#fafafa;max-width:900px}\n.cx-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;background:#888;margin-bottom:6px}\n.cx h4.cx-tit{margin:2px 0 8px;font-size:16px;color:#1f1f1f;font-weight:700}\n.cx p.cx-txt{margin:0 0 6px;font-size:14px;line-height:1.55;white-space:pre-line;color:#262626}\n.cx-row{display:flex;gap:12px;border-top:1px solid rgba(0,0,0,.08);padding:7px 0}\n.cx-row:first-of-type{border-top:none}\n.cx-row span.cx-k{flex:0 0 190px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#6b6b6b;padding-top:2px}\n.cx-row div.cx-v{flex:1;font-size:14px;line-height:1.5;white-space:pre-line;color:#262626}\n.cx b.ok{color:#1e7e34}\n.cx b.ko{color:#c0392b}\n.cx-ia{border-left-color:#6f42c1;background:#f6f2fd;border-color:#e0d5f5}\n.cx-ia .cx-tag{background:#6f42c1}\n.cx-dec{border-left-color:#1f6feb;background:#f0f6ff;border-color:#d3e3fb}\n.cx-dec .cx-tag{background:#1f6feb}\n.cx-dev{border-left-color:#E41B13;background:#fff3f2;border-color:#f6cfcc}\n.cx-dev .cx-tag{background:#E41B13}\n.cx-cli{border-left-color:#e67e00;background:#fff8ec;border-color:#f5dfba}\n.cx-cli .cx-tag{background:#e67e00}\n</style><div class=\"cx cx-cli\"><span class=\"cx-tag\">Do cliente</span><h4 class=\"cx-tit\">Respostas do cliente aos pedidos de informação</h4><p class=\"cx-txt\">{{historicoRespostas}}</p></div>",
+      "label": "",
+      "conditional": {
+        "hide": "=historicoRespostas = null"
+      }
+    },
+    {
+      "type": "text",
+      "text": "#### Anexos recebidos\nCarregue no nome para abrir o anexo (só funciona no PC onde o worker está a correr). A IA leu os PDF e as imagens.\n\n{{anexosTexto}}",
+      "id": "Text_4",
+      "conditional": {
+        "hide": "=anexosTexto = null"
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "clienteNome",
+      "label": "Cliente / entidade adjudicante",
+      "validate": {
+        "required": true,
+        "minLength": 3
+      },
+      "id": "Field_6"
+    },
+    {
+      "type": "textfield",
+      "key": "clienteEmail",
+      "label": "Email do cliente",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      },
+      "id": "Field_7"
+    },
+    {
+      "type": "textfield",
+      "key": "designacaoObra",
+      "label": "Designação da obra",
+      "validate": {
+        "required": true,
+        "minLength": 3
+      },
+      "id": "Field_8"
+    },
+    {
+      "type": "textfield",
+      "key": "localObra",
+      "label": "Local da obra",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_9"
+    },
+    {
+      "type": "select",
+      "key": "tipoTrabalho",
+      "label": "Tipo de trabalho",
+      "values": [
+        {
+          "label": "Estrutura metálica",
+          "value": "estrutura-metalica"
+        },
+        {
+          "label": "Serralharia",
+          "value": "serralharia"
+        },
+        {
+          "label": "Cobertura / fachada",
+          "value": "cobertura-fachada"
+        },
+        {
+          "label": "Caldeiraria",
+          "value": "caldeiraria"
+        },
+        {
+          "label": "Outro",
+          "value": "outro"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "Field_10"
+    },
+    {
+      "type": "datetime",
+      "subtype": "date",
+      "dateLabel": "Prazo pretendido pelo cliente",
+      "key": "prazoPretendido",
+      "validate": {
+        "required": false
+      },
+      "id": "Field_11"
+    },
+    {
+      "type": "textarea",
+      "key": "descricaoPedido",
+      "label": "Descrição do pedido",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "Field_12"
+    },
+    {
+      "type": "checkbox",
+      "key": "pedirMaisDados",
+      "label": "Pedir mais informação ao cliente",
+      "defaultValue": false,
+      "id": "Field_13",
+      "description": "O cliente recebe um email com o que escrever abaixo. Quando responder, a IA volta a ler o pedido e a tarefa regressa a esta revisão."
+    },
+    {
+      "type": "textarea",
+      "key": "dadosEmFalta",
+      "label": "O que pedir ao cliente",
+      "validate": {
+        "required": true,
+        "minLength": 5
+      },
+      "id": "Field_14",
+      "description": "Uma linha por cada informação em falta.",
+      "conditional": {
+        "hide": "=pedirMaisDados != true"
+      }
+    }
+  ]
+}

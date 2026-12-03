@@ -1,0 +1,48 @@
+{
+  "_leia": "Tabela de preços da Manuaço (euros, sem IVA): mão de obra, subempreitadas, margem e condições por omissão. Os preços dos materiais estão no catálogo stock.json. O worker lê estes ficheiros em cada pedido (não é preciso reiniciar).",
+  "custoHoraFabrico": 32,
+  "custoHoraMontagem": 38,
+  "subempreitadas": {
+    "galvanizacaoPorKg": 0.5,
+    "transportePorViagem": 350,
+    "toneladasPorViagem": 20,
+    "elevacaoPorDia": 420
+  },
+  "margemPorOmissaoPct": 18,
+  "condicoesPagamentoPorOmissao": "30-70",
+  "validadePropostaDias": 30,
+  "validadeCotacoesDias": 30,
+  "arredondarA": 100,
+  "outrosFrequentes": [
+    {
+      "procurar": "port[ãa]o(?:es)? seccionados?",
+      "designacao": "Portão seccionado industrial (fornecimento e montagem por subempreiteiro)",
+      "unidade": "un",
+      "preco": 4200
+    },
+    {
+      "procurar": "portas? pedona(?:l|is)|portas? de emerg[êe]ncia",
+      "designacao": "Porta pedonal metálica corta-fogo",
+      "unidade": "un",
+      "preco": 650
+    },
+    {
+      "procurar": "claraboia|clarab[óo]ia|placas? transl[úu]cidas?|policarbonato",
+      "designacao": "Placa translúcida de policarbonato (cobertura)",
+      "unidade": "m2",
+      "preco": 32
+    },
+    {
+      "procurar": "grelha|gradil|piso em grelha",
+      "designacao": "Grelha metálica eletrossoldada galvanizada",
+      "unidade": "m2",
+      "preco": 68
+    },
+    {
+      "procurar": "linha de vida",
+      "designacao": "Linha de vida em cobertura (kit certificado)",
+      "unidade": "un",
+      "preco": 1350
+    }
+  ]
+}

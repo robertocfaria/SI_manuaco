@@ -1,0 +1,27 @@
+{
+  "name": "pr01-1-workers",
+  "version": "1.0.0",
+  "description": "Job workers do PR01.1 (TO-BE) da Manuaço, SA: SIG simulado, cálculo do orçamento com PDF e envio de emails simulado",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "email-teste": "node enviar-email-teste.js",
+    "deploy": "node deploy.mjs",
+    "resposta-teste": "node enviar-resposta-teste.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@camunda8/sdk": "8.8.27",
+    "basic-ftp": "^6.2.6",
+    "dotenv": "^16.4.5",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.7.1",
+    "nodemailer": "^10.6.3",
+    "pdfkit": "^0.17.2",
+    "zod": "^4.1.0"
+  }
+}

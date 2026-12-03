@@ -1,0 +1,821 @@
+{
+  "_leia": "Base de dados de cotações da Manuaço (caso de estudo, dados FICTÍCIOS): fornecedores e subempreiteiros, o último preço cotado por cada um para cada artigo do catálogo (por referência de stock.json), para os artigos fora do catálogo e para os serviços de subempreitada (por kg, viagem ou dia). O worker usa estes preços para 'receber' as cotações: cada fornecedor cota as quantidades em falta em armazém com o seu preço. Podem editar preços, prazos e validades, e acrescentar fornecedores. Emails com o domínio .invalid: nunca são enviados.",
+  "dataAtualizacao": "2026-12-01",
+  "fornecedores": [
+    {
+      "id": "ACONORTE",
+      "nome": "Açonorte Distribuição, Lda",
+      "email": "cotacoes@aconorte.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Perfis laminados",
+        "Chapa",
+        "Cantoneiras e tubos",
+        "Varão e tirantes"
+      ],
+      "prazoEntregaDias": 8,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-06"
+    },
+    {
+      "id": "SIDERAVE",
+      "nome": "Siderave, SA",
+      "email": "comercial@siderave.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Perfis laminados",
+        "Chapa",
+        "Cantoneiras e tubos"
+      ],
+      "prazoEntregaDias": 6,
+      "validadeDias": 15,
+      "dataUltimaCotacao": "2026-11-13"
+    },
+    {
+      "id": "METALVALE",
+      "nome": "Metalvale Comércio de Aços, Lda",
+      "email": "vendas@metalvale.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Perfis laminados",
+        "Madres enformadas",
+        "Cantoneiras e tubos",
+        "Varão e tirantes",
+        "Chapa"
+      ],
+      "prazoEntregaDias": 11,
+      "validadeDias": 40,
+      "dataUltimaCotacao": "2026-11-19"
+    },
+    {
+      "id": "PERFILMINHO",
+      "nome": "Perfilminho Enformados, Lda",
+      "email": "orcamentos@perfilminho.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Madres enformadas",
+        "Revestimentos"
+      ],
+      "prazoEntregaDias": 12,
+      "validadeDias": 25,
+      "dataUltimaCotacao": "2026-11-19"
+    },
+    {
+      "id": "PAINORTE",
+      "nome": "Painorte Painéis e Coberturas, SA",
+      "email": "cotacoes@painorte.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Revestimentos",
+        "Madres enformadas"
+      ],
+      "prazoEntregaDias": 16,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-23"
+    },
+    {
+      "id": "COBERTEC",
+      "nome": "Cobertec Revestimentos, Lda",
+      "email": "geral@cobertec.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Revestimentos"
+      ],
+      "prazoEntregaDias": 18,
+      "validadeDias": 45,
+      "dataUltimaCotacao": "2026-11-06"
+    },
+    {
+      "id": "FIXACO",
+      "nome": "Fixaço Parafusaria Industrial, Lda",
+      "email": "vendas@fixaco.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Fixação e ligação",
+        "Varão e tirantes"
+      ],
+      "prazoEntregaDias": 4,
+      "validadeDias": 45,
+      "dataUltimaCotacao": "2026-11-10"
+    },
+    {
+      "id": "BOLTEC",
+      "nome": "Boltec Fixações, SA",
+      "email": "comercial@boltec.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Fixação e ligação"
+      ],
+      "prazoEntregaDias": 5,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-22"
+    },
+    {
+      "id": "TINTASCAVADO",
+      "nome": "Tintas Cávado, Lda",
+      "email": "industria@tintascavado.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Pintura e consumíveis"
+      ],
+      "prazoEntregaDias": 4,
+      "validadeDias": 45,
+      "dataUltimaCotacao": "2026-11-22"
+    },
+    {
+      "id": "SOLDANORTE",
+      "nome": "Soldanorte Consumíveis, Lda",
+      "email": "vendas@soldanorte.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Pintura e consumíveis",
+        "Fixação e ligação"
+      ],
+      "prazoEntregaDias": 2,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-20"
+    },
+    {
+      "id": "PORTINOR",
+      "nome": "Portinor Portões Industriais, Lda",
+      "email": "orcamentos@portinor.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Fora do catálogo"
+      ],
+      "prazoEntregaDias": 28,
+      "validadeDias": 40,
+      "dataUltimaCotacao": "2026-11-16"
+    },
+    {
+      "id": "EQUIPOBRA",
+      "nome": "Equipobra Serralharia e Acessórios, Lda",
+      "email": "geral@equipobra.invalid",
+      "tipo": "fornecedor",
+      "familias": [
+        "Fora do catálogo"
+      ],
+      "prazoEntregaDias": 22,
+      "validadeDias": 25,
+      "dataUltimaCotacao": "2026-11-28"
+    },
+    {
+      "id": "GALVAMINHO",
+      "nome": "Galvaminho Galvanização, SA",
+      "email": "orcamentos@galvaminho.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Galvanização"
+      ],
+      "prazoEntregaDias": 8,
+      "validadeDias": 45,
+      "dataUltimaCotacao": "2026-11-21"
+    },
+    {
+      "id": "ZINCAVE",
+      "nome": "Zincave, Lda",
+      "email": "comercial@zincave.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Galvanização"
+      ],
+      "prazoEntregaDias": 6,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-20"
+    },
+    {
+      "id": "TRANSNORTE",
+      "nome": "Transnorte Logística, Lda",
+      "email": "cargas@transnorte.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Transporte"
+      ],
+      "prazoEntregaDias": 2,
+      "validadeDias": 45,
+      "dataUltimaCotacao": "2026-11-26"
+    },
+    {
+      "id": "RODOMINHO",
+      "nome": "Rodominho Transportes, SA",
+      "email": "orcamentos@rodominho.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Transporte"
+      ],
+      "prazoEntregaDias": 2,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-27"
+    },
+    {
+      "id": "GRUASDOAVE",
+      "nome": "Gruas do Ave, Lda",
+      "email": "aluguer@gruasdoave.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Meios de elevação"
+      ],
+      "prazoEntregaDias": 4,
+      "validadeDias": 40,
+      "dataUltimaCotacao": "2026-11-27"
+    },
+    {
+      "id": "ELEVANORTE",
+      "nome": "Elevanorte Aluguer de Equipamentos, SA",
+      "email": "comercial@elevanorte.invalid",
+      "tipo": "subempreiteiro",
+      "servicos": [
+        "Meios de elevação"
+      ],
+      "prazoEntregaDias": 2,
+      "validadeDias": 20,
+      "dataUltimaCotacao": "2026-11-18"
+    }
+  ],
+  "precos": {
+    "PER-HEA160": {
+      "designacao": "Perfil HEA 160 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 43.17,
+      "fornecedores": {
+        "ACONORTE": 44.04,
+        "SIDERAVE": 44.3,
+        "METALVALE": 43.43
+      }
+    },
+    "PER-HEA200": {
+      "designacao": "Perfil HEA 200 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 60.07,
+      "fornecedores": {
+        "ACONORTE": 60.29,
+        "SIDERAVE": 57.93,
+        "METALVALE": 65.63
+      }
+    },
+    "PER-HEA240": {
+      "designacao": "Perfil HEA 240 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 85.63,
+      "fornecedores": {
+        "ACONORTE": 84.26,
+        "SIDERAVE": 90.42,
+        "METALVALE": 91.86
+      }
+    },
+    "PER-HEA300": {
+      "designacao": "Perfil HEA 300 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 125.39,
+      "fornecedores": {
+        "ACONORTE": 126.8,
+        "SIDERAVE": 122.5,
+        "METALVALE": 126.4
+      }
+    },
+    "PER-HEA340": {
+      "designacao": "Perfil HEA 340 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 149.1,
+      "fornecedores": {
+        "ACONORTE": 156.2,
+        "SIDERAVE": 159.7,
+        "METALVALE": 162.6
+      }
+    },
+    "PER-HEB200": {
+      "designacao": "Perfil HEB 200 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 88.27,
+      "fornecedores": {
+        "ACONORTE": 92.68,
+        "SIDERAVE": 89.75,
+        "METALVALE": 86.63
+      }
+    },
+    "PER-HEB300": {
+      "designacao": "Perfil HEB 300 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 168.48,
+      "fornecedores": {
+        "ACONORTE": 163.6,
+        "SIDERAVE": 172.3,
+        "METALVALE": 170.8
+      }
+    },
+    "PER-HEB340": {
+      "designacao": "Perfil HEB 340 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 192.96,
+      "fornecedores": {
+        "ACONORTE": 190.0,
+        "SIDERAVE": 205.3,
+        "METALVALE": 207.5
+      }
+    },
+    "PER-IPE200": {
+      "designacao": "Perfil IPE 200 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 31.36,
+      "fornecedores": {
+        "ACONORTE": 31.34,
+        "SIDERAVE": 29.89,
+        "METALVALE": 33.76
+      }
+    },
+    "PER-IPE300": {
+      "designacao": "Perfil IPE 300 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 59.08,
+      "fornecedores": {
+        "ACONORTE": 57.52,
+        "SIDERAVE": 59.37,
+        "METALVALE": 60.84
+      }
+    },
+    "PER-IPE360": {
+      "designacao": "Perfil IPE 360 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 79.94,
+      "fornecedores": {
+        "ACONORTE": 79.96,
+        "SIDERAVE": 81.12,
+        "METALVALE": 78.94
+      }
+    },
+    "PER-IPE400": {
+      "designacao": "Perfil IPE 400 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 92.82,
+      "fornecedores": {
+        "ACONORTE": 91.96,
+        "SIDERAVE": 97.23,
+        "METALVALE": 98.39
+      }
+    },
+    "PER-IPE450": {
+      "designacao": "Perfil IPE 450 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 108.64,
+      "fornecedores": {
+        "ACONORTE": 107.4,
+        "SIDERAVE": 116.2,
+        "METALVALE": 109.6
+      }
+    },
+    "PER-IPE500": {
+      "designacao": "Perfil IPE 500 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 126.98,
+      "fornecedores": {
+        "ACONORTE": 124.5,
+        "SIDERAVE": 135.9,
+        "METALVALE": 132.3
+      }
+    },
+    "PER-IPE550": {
+      "designacao": "Perfil IPE 550 S275JR (barras de 12 m)",
+      "unidade": "m",
+      "precoCatalogo": 148.4,
+      "fornecedores": {
+        "ACONORTE": 147.2,
+        "SIDERAVE": 141.5,
+        "METALVALE": 148.9
+      }
+    },
+    "PER-UPN100": {
+      "designacao": "Perfil UPN 100 S275JR",
+      "unidade": "m",
+      "precoCatalogo": 15.37,
+      "fornecedores": {
+        "ACONORTE": 14.53,
+        "SIDERAVE": 14.7,
+        "METALVALE": 16.53
+      }
+    },
+    "PER-UPN160": {
+      "designacao": "Perfil UPN 160 S275JR",
+      "unidade": "m",
+      "precoCatalogo": 27.26,
+      "fornecedores": {
+        "ACONORTE": 28.25,
+        "SIDERAVE": 26.26,
+        "METALVALE": 28.99
+      }
+    },
+    "PER-UPN200": {
+      "designacao": "Perfil UPN 200 S275JR",
+      "unidade": "m",
+      "precoCatalogo": 36.69,
+      "fornecedores": {
+        "ACONORTE": 36.19,
+        "SIDERAVE": 37.16,
+        "METALVALE": 36.85
+      }
+    },
+    "CAN-L50x5": {
+      "designacao": "Cantoneira L 50 x 5 S275",
+      "unidade": "m",
+      "precoCatalogo": 5.66,
+      "fornecedores": {
+        "ACONORTE": 5.87,
+        "SIDERAVE": 5.84,
+        "METALVALE": 5.88
+      }
+    },
+    "CAN-L60x6": {
+      "designacao": "Cantoneira L 60 x 6 S275",
+      "unidade": "m",
+      "precoCatalogo": 8.13,
+      "fornecedores": {
+        "ACONORTE": 8.02,
+        "SIDERAVE": 8.71,
+        "METALVALE": 9.09
+      }
+    },
+    "CAN-L80x8": {
+      "designacao": "Cantoneira L 80 x 8 S275",
+      "unidade": "m",
+      "precoCatalogo": 14.45,
+      "fornecedores": {
+        "ACONORTE": 14.38,
+        "SIDERAVE": 14.78,
+        "METALVALE": 15.47
+      }
+    },
+    "TUB-Q40x3": {
+      "designacao": "Tubo quadrado 40 x 40 x 3 mm S275",
+      "unidade": "m",
+      "precoCatalogo": 5.44,
+      "fornecedores": {
+        "ACONORTE": 5.26,
+        "SIDERAVE": 5.73,
+        "METALVALE": 5.69
+      }
+    },
+    "TUB-Q60x4": {
+      "designacao": "Tubo quadrado 60 x 60 x 4 mm S275",
+      "unidade": "m",
+      "precoCatalogo": 11.5,
+      "fornecedores": {
+        "ACONORTE": 11.36,
+        "SIDERAVE": 12.25,
+        "METALVALE": 11.9
+      }
+    },
+    "TUB-Q100x5": {
+      "designacao": "Tubo quadrado 100 x 100 x 5 mm S275",
+      "unidade": "m",
+      "precoCatalogo": 23.76,
+      "fornecedores": {
+        "ACONORTE": 22.94,
+        "SIDERAVE": 23.4,
+        "METALVALE": 23.17
+      }
+    },
+    "TUB-R48x3": {
+      "designacao": "Tubo redondo 48,3 x 3,2 mm S235",
+      "unidade": "m",
+      "precoCatalogo": 5.87,
+      "fornecedores": {
+        "ACONORTE": 5.92,
+        "SIDERAVE": 6.03,
+        "METALVALE": 6.1
+      }
+    },
+    "TUB-R60x3": {
+      "designacao": "Tubo redondo 60,3 x 3,2 mm S235",
+      "unidade": "m",
+      "precoCatalogo": 7.44,
+      "fornecedores": {
+        "ACONORTE": 7.39,
+        "SIDERAVE": 7.54,
+        "METALVALE": 8.25
+      }
+    },
+    "MAD-Z160": {
+      "designacao": "Madre Z 160 x 2,0 mm galvanizada",
+      "unidade": "m",
+      "precoCatalogo": 8.06,
+      "fornecedores": {
+        "METALVALE": 8.13,
+        "PERFILMINHO": 7.88,
+        "PAINORTE": 8.19
+      }
+    },
+    "MAD-Z200": {
+      "designacao": "Madre Z 200 x 2,5 mm galvanizada",
+      "unidade": "m",
+      "precoCatalogo": 11.69,
+      "fornecedores": {
+        "METALVALE": 12.79,
+        "PERFILMINHO": 11.89,
+        "PAINORTE": 11.97
+      }
+    },
+    "MAD-Z250": {
+      "designacao": "Madre Z 250 x 2,5 mm galvanizada",
+      "unidade": "m",
+      "precoCatalogo": 13.43,
+      "fornecedores": {
+        "METALVALE": 14.85,
+        "PERFILMINHO": 13.7,
+        "PAINORTE": 13.26
+      }
+    },
+    "MAD-C150": {
+      "designacao": "Madre C 150 x 2,0 mm galvanizada",
+      "unidade": "m",
+      "precoCatalogo": 7.27,
+      "fornecedores": {
+        "METALVALE": 8.05,
+        "PERFILMINHO": 6.77,
+        "PAINORTE": 7.59
+      }
+    },
+    "VAR-M16": {
+      "designacao": "Varão roscado M16 classe 8.8 (contraventamento)",
+      "unidade": "m",
+      "precoCatalogo": 3.32,
+      "fornecedores": {
+        "ACONORTE": 3.4,
+        "METALVALE": 3.48,
+        "FIXACO": 3.23
+      }
+    },
+    "VAR-R12": {
+      "designacao": "Varão redondo liso 12 mm S235",
+      "unidade": "m",
+      "precoCatalogo": 1.38,
+      "fornecedores": {
+        "ACONORTE": 1.44,
+        "METALVALE": 1.54,
+        "FIXACO": 1.43
+      }
+    },
+    "CHA-8": {
+      "designacao": "Chapa S275 8 mm",
+      "unidade": "kg",
+      "precoCatalogo": 1.52,
+      "fornecedores": {
+        "ACONORTE": 1.5,
+        "SIDERAVE": 1.46,
+        "METALVALE": 1.54
+      }
+    },
+    "CHA-10": {
+      "designacao": "Chapa S275 10 mm",
+      "unidade": "kg",
+      "precoCatalogo": 1.52,
+      "fornecedores": {
+        "ACONORTE": 1.5,
+        "SIDERAVE": 1.46,
+        "METALVALE": 1.64
+      }
+    },
+    "CHA-15": {
+      "designacao": "Chapa S275 15 mm",
+      "unidade": "kg",
+      "precoCatalogo": 1.52,
+      "fornecedores": {
+        "ACONORTE": 1.49,
+        "SIDERAVE": 1.53,
+        "METALVALE": 1.48
+      }
+    },
+    "CHA-20": {
+      "designacao": "Chapa S275 20 mm",
+      "unidade": "kg",
+      "precoCatalogo": 1.52,
+      "fornecedores": {
+        "ACONORTE": 1.41,
+        "SIDERAVE": 1.56,
+        "METALVALE": 1.69
+      }
+    },
+    "CHA-X4": {
+      "designacao": "Chapa xadrez 4/6 mm",
+      "unidade": "kg",
+      "precoCatalogo": 1.75,
+      "fornecedores": {
+        "ACONORTE": 1.64,
+        "SIDERAVE": 1.84,
+        "METALVALE": 1.76
+      }
+    },
+    "FIX-M16x50": {
+      "designacao": "Parafuso M16 x 50 classe 8.8 c/ porca e anilha (galv.)",
+      "unidade": "un",
+      "precoCatalogo": 0.62,
+      "fornecedores": {
+        "FIXACO": 0.62,
+        "BOLTEC": 0.67,
+        "SOLDANORTE": 0.68
+      }
+    },
+    "FIX-M20x60": {
+      "designacao": "Parafuso M20 x 60 classe 8.8 c/ porca e anilha (galv.)",
+      "unidade": "un",
+      "precoCatalogo": 1.15,
+      "fornecedores": {
+        "FIXACO": 1.16,
+        "BOLTEC": 1.22,
+        "SOLDANORTE": 1.13
+      }
+    },
+    "FIX-M24x80": {
+      "designacao": "Parafuso M24 x 80 classe 10.9 c/ porca e anilha",
+      "unidade": "un",
+      "precoCatalogo": 2.4,
+      "fornecedores": {
+        "FIXACO": 2.28,
+        "BOLTEC": 2.52,
+        "SOLDANORTE": 2.56
+      }
+    },
+    "FIX-CH24": {
+      "designacao": "Chumbadouro M24 x 500 mm c/ porcas e anilhas",
+      "unidade": "un",
+      "precoCatalogo": 9.8,
+      "fornecedores": {
+        "FIXACO": 10.31,
+        "BOLTEC": 10.13,
+        "SOLDANORTE": 10.4
+      }
+    },
+    "FIX-AUTO": {
+      "designacao": "Parafuso autoperfurante p/ painel (c/ anilha EPDM)",
+      "unidade": "un",
+      "precoCatalogo": 0.18,
+      "fornecedores": {
+        "FIXACO": 0.17,
+        "BOLTEC": 0.18,
+        "SOLDANORTE": 0.19
+      }
+    },
+    "REV-PS40C": {
+      "designacao": "Painel sandwich cobertura 40 mm (PIR) RAL 9002",
+      "unidade": "m2",
+      "precoCatalogo": 27.0,
+      "fornecedores": {
+        "PERFILMINHO": 27.94,
+        "PAINORTE": 28.93,
+        "COBERTEC": 28.51
+      }
+    },
+    "REV-PS40F": {
+      "designacao": "Painel sandwich fachada 40 mm (PIR) RAL 9006",
+      "unidade": "m2",
+      "precoCatalogo": 25.5,
+      "fornecedores": {
+        "PERFILMINHO": 23.72,
+        "PAINORTE": 26.53,
+        "COBERTEC": 29.01
+      }
+    },
+    "REV-CP06": {
+      "designacao": "Chapa perfilada 0,6 mm lacada",
+      "unidade": "m2",
+      "precoCatalogo": 9.8,
+      "fornecedores": {
+        "PERFILMINHO": 9.94,
+        "PAINORTE": 10.56,
+        "COBERTEC": 9.98
+      }
+    },
+    "REV-RUFO": {
+      "designacao": "Rufo em chapa lacada 0,6 mm (desenvolvimento 500 mm)",
+      "unidade": "m",
+      "precoCatalogo": 8.5,
+      "fornecedores": {
+        "PERFILMINHO": 8.24,
+        "PAINORTE": 9.02,
+        "COBERTEC": 9.0
+      }
+    },
+    "REV-CAL": {
+      "designacao": "Caleira em chapa galvanizada (desenvolvimento 750 mm)",
+      "unidade": "m",
+      "precoCatalogo": 14.0,
+      "fornecedores": {
+        "PERFILMINHO": 13.21,
+        "PAINORTE": 13.19,
+        "COBERTEC": 13.72
+      }
+    },
+    "PIN-PRIM": {
+      "designacao": "Primário epóxi de zinco (lata 20 L)",
+      "unidade": "L",
+      "precoCatalogo": 9.5,
+      "fornecedores": {
+        "TINTASCAVADO": 9.84,
+        "SOLDANORTE": 9.19
+      }
+    },
+    "PIN-ESM": {
+      "designacao": "Esmalte de acabamento poliuretano (lata 20 L)",
+      "unidade": "L",
+      "precoCatalogo": 12.0,
+      "fornecedores": {
+        "TINTASCAVADO": 11.58,
+        "SOLDANORTE": 12.11
+      }
+    },
+    "CON-ARAME": {
+      "designacao": "Arame de soldadura MIG G3Si1 1,2 mm",
+      "unidade": "kg",
+      "precoCatalogo": 2.9,
+      "fornecedores": {
+        "TINTASCAVADO": 2.96,
+        "SOLDANORTE": 2.79
+      }
+    },
+    "CON-DISCO": {
+      "designacao": "Discos de corte/rebarbar 230 mm",
+      "unidade": "un",
+      "precoCatalogo": 2.2,
+      "fornecedores": {
+        "TINTASCAVADO": 2.17,
+        "SOLDANORTE": 2.21
+      }
+    }
+  },
+  "foraCatalogo": [
+    {
+      "procurar": "port[ãa]o(?:es)? seccionados?",
+      "designacao": "Portão seccionado industrial (fornecimento e montagem por subempreiteiro)",
+      "unidade": "un",
+      "precoReferencia": 4200,
+      "fornecedores": {
+        "PORTINOR": 4035.0,
+        "EQUIPOBRA": 4305.0
+      }
+    },
+    {
+      "procurar": "portas? pedona(?:l|is)|portas? de emerg[êe]ncia",
+      "designacao": "Porta pedonal metálica corta-fogo",
+      "unidade": "un",
+      "precoReferencia": 650,
+      "fornecedores": {
+        "PORTINOR": 601.0,
+        "EQUIPOBRA": 759.0
+      }
+    },
+    {
+      "procurar": "claraboia|clarab[óo]ia|placas? transl[úu]cidas?|policarbonato",
+      "designacao": "Placa translúcida de policarbonato (cobertura)",
+      "unidade": "m2",
+      "precoReferencia": 32,
+      "fornecedores": {
+        "PORTINOR": 32.0,
+        "EQUIPOBRA": 36.0
+      }
+    },
+    {
+      "procurar": "grelha|gradil|piso em grelha",
+      "designacao": "Grelha metálica eletrossoldada galvanizada",
+      "unidade": "m2",
+      "precoReferencia": 68,
+      "fornecedores": {
+        "PORTINOR": 63.0,
+        "EQUIPOBRA": 73.0
+      }
+    },
+    {
+      "procurar": "linha de vida",
+      "designacao": "Linha de vida em cobertura (kit certificado)",
+      "unidade": "un",
+      "precoReferencia": 1350,
+      "fornecedores": {
+        "PORTINOR": 1332.0,
+        "EQUIPOBRA": 1387.0
+      }
+    }
+  ],
+  "subempreitadas": {
+    "Galvanização": {
+      "unidade": "kg",
+      "precoReferencia": 0.5,
+      "fornecedores": {
+        "GALVAMINHO": 0.498,
+        "ZINCAVE": 0.533
+      }
+    },
+    "Transporte": {
+      "unidade": "viagem",
+      "precoReferencia": 350,
+      "fornecedores": {
+        "TRANSNORTE": 312.0,
+        "RODOMINHO": 349.0
+      }
+    },
+    "Meios de elevação": {
+      "unidade": "dia",
+      "precoReferencia": 420,
+      "fornecedores": {
+        "GRUASDOAVE": 393.0,
+        "ELEVANORTE": 473.0
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Dependências
+node_modules/
+
+# Segredos (palavras-passe SMTP/IMAP/FTP, chave da API)
+.env
+.env.*
+
+# Dados gerados em execução (PDFs, emails, anexos de clientes)
+worker/saida/
+worker/caixa-entrada/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
